@@ -115,7 +115,7 @@ def display_countries(countries):
         return
 
     print("\nCountry | Capital | Region | Population")
-
+    print("====================================================")
     for country in countries:
         population = country["population"]
 
@@ -123,32 +123,36 @@ def display_countries(countries):
             population_display = "N/A"
         else:
             population_display = f"{population:,}"
-
-        print(f"{country["name"]} | {country["capital"]} | {country["region"]} | {population_display}")
+            
+        print(f"\n{country["name"]} | {country["capital"]} | {country["region"]} | {population_display}")
+        print("====================================================")
 
 def compare_countries(country1, country2):
     
     population1 = country1["population"]
     population2 = country2["population"]
 
-    print(f"Name       | {country1["name"]}       | {country2["name"]}")
-    print(f"Capital    | {country1["capital"]}    | {country2["capital"]}")
-    print(f"Region     | {country1["region"]}     | {country2["region"]}")
-    print(f"Population | {country1["population"]} | {country2["population"]}")
+    print(f"\nName:             {country1["name"]}              {country2["name"]}")
+  
+    print(f"\nCapital:          {country1["capital"]}           {country2["capital"]}")
+  
+    print(f"\nRegion:           {country1["region"]}            {country2["region"]}")
+  
+    print(f"\nPopulation:       {country1["population"]}        {country2["population"]}")
 
     if population1 is None or population2 is None:
-        print("Cannot compare populations because data is missing")
+        print("\nCannot compare populations because data is missing")
 
     elif population1 > population2:
         difference = abs(population1 - population2)
-        print(f'{country1["name"]} has {difference:,} more people.')
+        print(f'\n{country1["name"]} has {difference:,} more people.')
 
     elif population2 > population1:
         difference = abs(population1 - population2)
-        print(f'{country2["name"]} has {difference:,} more people.')
+        print(f'\n{country2["name"]} has {difference:,} more people.')
 
     else:
-        print("Both countries have the same population")
+        print("\nBoth countries have the same population")
 
 
 def find_country(countries, target):
