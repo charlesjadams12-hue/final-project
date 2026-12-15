@@ -1,6 +1,7 @@
 import os
 import requests
 import matplotlib.pyplot as plt
+import datetime
 
 def fetch_countries(url, api_key, limit=100):
     # Fethes country data from ApI using pagination
@@ -194,6 +195,19 @@ def find_country(countries, target):
 
     return None
 
+def most_populous(countries):
+    sorted_countries = sorted(
+            (countries),
+            key=lambda country: (
+                country["population"]
+                if country["population"] is not None
+                else -1
+            ),
+            reverse=True
+        )
+    top_25 = sorted_countries[:25]
+    return top_25
+
 def show_menu():
     # Displays main menu and returns the user's selected option.
     
@@ -202,9 +216,10 @@ def show_menu():
     print("2. Filter by region")
     print("3. Display all countries")
     print("4. Compare two countries")
-    print("5. Quit")
+    print("5. Top 25 Countries by population")
+    print("6. Quit")
 
-    choice = input("Choose an option (1-5): ")
+    choice = input("Choose an option (1-6): ")
     return choice
 
 def main():
@@ -269,13 +284,35 @@ def main():
                 print("One or both countries could not be found.")
             else:
                 compare_countries(country1, country2)
+        elif choice == "5":
+            top_25 = most_populous(clean_countries)
+            display_countries(top_25)
+            
+            labels =[]
+            values =[]
+            
+            from datetime import datetime
+            now = datetime.now()
+            
+            for country in top_25:
+                labels.append(country["name"])
+                values.append(country["population"] / 1000000)
 
-        elif choice == "5": 
+            plt.barh(labels, values)
+            plt.xlabel("Population (Millions)")
+            plt.ylabel("Country Name")
+            plt.title(f"25 Most Populous countries in the world as of {now.strftime("%B %Y")}")
+            plt.tight_layout()
+            plt.savefig(f"most_populous_countries.png")
+            plt.show()
+            plt.close()
+
+        elif choice == "6": 
             print("Goodbye!")
             break
 
         else:
-            print("Invalid option. Please choose 1, 2, 3, 4, 5.")
+            print("Invalid option. Please choose 1, 2, 3, 4, 5, 6.")
 
 if __name__ == "__main__":
     # Runs main() when this file is executed directly.
