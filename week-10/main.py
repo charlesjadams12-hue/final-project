@@ -2,7 +2,7 @@ import os
 import requests
 
 def fetch_countries(url, api_key, limit=100):
-
+# Fethes API data and saves all countries data into the a countries dictionary
     headers = {"Authorization": f"Bearer {api_key}"}
 
     countries = []
@@ -203,7 +203,7 @@ def main():
             if not matching_countries:
                 print("No matching countries found.")
             else:
-                    print(display_countries(matching_countries))
+                    display_countries(matching_countries)
 
         elif choice == "2":
             target = input("Enter a region: ").strip()
@@ -216,7 +216,7 @@ def main():
             if not matching_regions:
                 print("No countries found in that region.")
             else:
-                    print(display_countries(matching_regions))
+                    display_countries(matching_regions)
 
         elif choice == "3":
             display_countries(clean_countries)
