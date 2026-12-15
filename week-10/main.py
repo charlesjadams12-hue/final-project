@@ -2,7 +2,9 @@ import os
 import requests
 
 def fetch_countries(url, api_key, limit=100):
-# Fethes API data and saves all countries data into the a countries dictionary
+    # Fethes country data from ApI using pagination
+    # Returns a list of country dictionaries and handles request errors.
+    
     headers = {"Authorization": f"Bearer {api_key}"}
 
     countries = []
@@ -51,6 +53,8 @@ def fetch_countries(url, api_key, limit=100):
     return countries
 
 def parse_countries(countries):
+    # Converts raw API country records into simplier dictionaries.
+    # Uses .get() and fallback values to handle missing fields.
     
     clean_countries = []
 
@@ -79,6 +83,9 @@ def parse_countries(countries):
     return clean_countries
 
 def search(countries, target):
+    # Case insensitive and partial name search.
+    # Returns a list of matching countries
+    
     matching_countries = []
 
     target = target.strip().lower()
@@ -91,6 +98,9 @@ def search(countries, target):
     return matching_countries
 
 def filter_region(countries, target):
+    # Filters countries by region and then sorts them from greatest to smallest.
+    # Missing populations are placed last.
+    
     matching_regions = []
 
     for country in countries:
@@ -110,6 +120,9 @@ def filter_region(countries, target):
     return sorted_regions
 
 def display_countries(countries):
+    # Displays the provided list of countries in a clean format.
+    # Shows N/A when population data is missing.
+    
     if not countries:
         print("No countries to display.")
         return
@@ -128,6 +141,8 @@ def display_countries(countries):
         print("====================================================")
 
 def compare_countries(country1, country2):
+    # Compares two countries and gives the difference of the two countries populations.
+    # Only calculates the difference when both populations are available.
     
     population1 = country1["population"]
     population2 = country2["population"]
@@ -156,6 +171,9 @@ def compare_countries(country1, country2):
 
 
 def find_country(countries, target):
+    # Finds one country using case insensitive search.
+    # Returns None if no match.
+    
     for country in countries:
         if country["name"].lower() == target.strip().lower():
             return country
@@ -163,6 +181,8 @@ def find_country(countries, target):
     return None
 
 def show_menu():
+    # Displays main menu and returns the user's selected option.
+    
     print("\n=== Country Explorer ===")
     print("1. Search by name")
     print("2. Filter by region")
@@ -174,6 +194,9 @@ def show_menu():
     return choice
 
 def main():
+    # Coordinates API fetching, data processing, and the interactive menu.
+    # Handles user choices and calls the appropriate functions
+    
     api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
     if not api_key:
@@ -241,4 +264,5 @@ def main():
             print("Invalid option. Please choose 1, 2, 3, 4, 5.")
 
 if __name__ == "__main__":
+    # Runs main() when this file is executed directly.
     main()
