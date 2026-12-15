@@ -175,7 +175,8 @@ def compare_countries(country1, country2):
     # Creates a bar chart after comparing populations.    
     labels = [country1["name"], country2["name"]]
     values = [population1 / 1000000 , population2 / 1000000]
-    
+
+   
     plt.bar(labels, values)
     plt.xlabel("Country Name")
     plt.ylabel("Population (Millions)")
@@ -210,6 +211,75 @@ def most_populous(countries):
     top_25 = sorted_countries[:25]
     return top_25
 
+def plot_top_25(top_25):
+    # Creates horizontal bar chart displaying top 25 countries based on population.
+    # Accesses the date to put the month and year in the chart title. 
+    labels =[]
+    values =[]
+    
+    from datetime import datetime
+    now = datetime.now()
+    
+    for country in top_25:
+        labels.append(country["name"])
+        values.append(country["population"] / 1000000)
+
+    plt.figure(figsize=(12, 10))
+    plt.barh(labels, values)
+    plt.xlabel("Population (Millions)")
+    plt.ylabel("Country Name")
+    plt.title(f"25 Most Populous countries in the world. (API Data) Date retrieved: {now.strftime("%B %Y")}")
+    plt.gca().invert_yaxis()
+    plt.tight_layout()
+    plt.savefig(f"most_populous_countries.png")
+    plt.show()
+    plt.close()
+    return "most_populous_countries.png"
+
+def plot_region(matching_regions):
+    labels =[]
+    values =[]
+    
+    from datetime import datetime
+    now = datetime.now()
+
+    # Gets the total population of requested region
+    region_population = 0
+    
+    for country in matching_regions:
+        
+        population = country["population"]
+
+        if population is None:
+            continue
+
+        region_population += population
+
+        labels.append(country["name"])
+        values.append(country["population"] / 1000000)
+
+    if not labels: 
+        print("No population data available for this region.")
+        return None
+
+    region_name = matching_regions[0]["region"]
+
+    print(f"\n{region_name} has a total population of {region_population:,}")
+   
+    plt.figure(figsize=(12, 10))
+    plt.barh(labels, values)
+    plt.xlabel("Population (Millions)")
+    plt.ylabel("Country Name")
+    plt.title(f"Population of all of the Countries in {region_name} as of {now.strftime("%B %Y")}")
+    plt.gca().invert_yaxis()
+    plt.tight_layout()
+
+    filename = f"countries_in_{region_name.lower()}.png"
+    plt.savefig(filename)
+    plt.show()
+    plt.close()
+    return filename
+    
 def show_menu():
     # Displays main menu and returns the user's selected option.
     
@@ -269,39 +339,11 @@ def main():
 
             if not matching_regions:
                 print("No countries found in that region.")
+                continue
             else:
                     display_countries(matching_regions)
+                    plot_region(matching_regions)
             
-            labels =[]
-            values =[]
-            
-            from datetime import datetime
-            now = datetime.now()
-
-            # Gets the total population of requested region
-            region_population = 0
-           
-            for country in matching_regions:
-                region_population += country["population"]
-
-                if region_population is None:
-                    continue
-
-    
-            for country in matching_regions:
-                labels.append(country["name"])
-                values.append(country["population"] / 1000000)
-
-            print(f"\n{country["region"]} has a total population of {region_population:,}")
-           
-            plt.barh(labels, values)
-            plt.xlabel("Population (Millions)")
-            plt.ylabel("Country Name")
-            plt.title(f"Population of all of the Countries in {country["region"]} as of {now.strftime("%B %Y")}")
-            plt.tight_layout()
-            plt.savefig(f"most_populous_countries.png")
-            plt.show()
-            plt.close()
 
         elif choice == "3":
             display_countries(clean_countries)
@@ -319,28 +361,10 @@ def main():
                 compare_countries(country1, country2)
         elif choice == "5":
             top_25 = most_populous(clean_countries)
+            
             display_countries(top_25)
             
-            # Creates horizontal bar chart displaying top 25 countries based on population.
-            # Accesses the date to put the month and year in the chart title. 
-            labels =[]
-            values =[]
-            
-            from datetime import datetime
-            now = datetime.now()
-            
-            for country in top_25:
-                labels.append(country["name"])
-                values.append(country["population"] / 1000000)
-
-            plt.barh(labels, values)
-            plt.xlabel("Population (Millions)")
-            plt.ylabel("Country Name")
-            plt.title(f"25 Most Populous countries in the world as of {now.strftime("%B %Y")}")
-            plt.tight_layout()
-            plt.savefig(f"most_populous_countries.png")
-            plt.show()
-            plt.close()
+            plot_top_25(top_25)
 
         elif choice == "6": 
             print("Goodbye!")
