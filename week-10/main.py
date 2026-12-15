@@ -1,5 +1,6 @@
 import os
 import requests
+import matplotlib.pyplot as plt
 
 def fetch_countries(url, api_key, limit=100):
     # Fethes country data from ApI using pagination
@@ -157,6 +158,7 @@ def compare_countries(country1, country2):
 
     if population1 is None or population2 is None:
         print("\nCannot compare populations because data is missing")
+        return
 
     elif population1 > population2:
         difference = abs(population1 - population2)
@@ -169,6 +171,18 @@ def compare_countries(country1, country2):
     else:
         print("\nBoth countries have the same population")
 
+    # Creates a bar chart after comparing populations.    
+    labels = [country1["name"], country2["name"]]
+    values = [population1 / 1000000 , population2 / 1000000]
+    
+    plt.bar(labels, values)
+    plt.xlabel("Country Name")
+    plt.ylabel("Population (Millions)")
+    plt.title(f"Comparison of {country1["name"]}'s and {country2["name"]}'s Population")
+    plt.tight_layout()
+    plt.savefig(f"{country1["name"]}_and_{country2["name"]}_population_chart.png")
+    plt.show()
+    plt.close()
 
 def find_country(countries, target):
     # Finds one country using case insensitive search.
