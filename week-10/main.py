@@ -196,6 +196,8 @@ def find_country(countries, target):
     return None
 
 def most_populous(countries):
+    # Sorts countries from greatest to smallest based on population.
+    # Returns the first 25 countries.
     sorted_countries = sorted(
             (countries),
             key=lambda country: (
@@ -269,6 +271,37 @@ def main():
                 print("No countries found in that region.")
             else:
                     display_countries(matching_regions)
+            
+            labels =[]
+            values =[]
+            
+            from datetime import datetime
+            now = datetime.now()
+
+            # Gets the total population of requested region
+            region_population = 0
+           
+            for country in matching_regions:
+                region_population += country["population"]
+
+                if region_population is None:
+                    continue
+
+    
+            for country in matching_regions:
+                labels.append(country["name"])
+                values.append(country["population"] / 1000000)
+
+            print(f"\n{country["region"]} has a total population of {region_population:,}")
+           
+            plt.barh(labels, values)
+            plt.xlabel("Population (Millions)")
+            plt.ylabel("Country Name")
+            plt.title(f"Population of all of the Countries in {country["region"]} as of {now.strftime("%B %Y")}")
+            plt.tight_layout()
+            plt.savefig(f"most_populous_countries.png")
+            plt.show()
+            plt.close()
 
         elif choice == "3":
             display_countries(clean_countries)
@@ -288,6 +321,8 @@ def main():
             top_25 = most_populous(clean_countries)
             display_countries(top_25)
             
+            # Creates horizontal bar chart displaying top 25 countries based on population.
+            # Accesses the date to put the month and year in the chart title. 
             labels =[]
             values =[]
             
